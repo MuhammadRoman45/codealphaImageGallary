@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Image Gallery</title>
+    <!-- Google Font for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Header -->
+    <header class="gallery-header">
+        <h1>📷 Visual Gallery</h1>
+        <p class="subtitle">Explore stunning photography • Click any image to view</p>
+    </header>
+
+    <!-- Filter Buttons (glassmorphism style) -->
+    <div class="filter-container" id="filterContainer">
+        <button class="filter-btn active" data-filter="all">All<span class="count">12</span></button>
+        <button class="filter-btn" data-filter="nature">Nature<span class="count">4</span></button>
+        <button class="filter-btn" data-filter="architecture">Architecture<span class="count">3</span></button>
+        <button class="filter-btn" data-filter="abstract">Abstract<span class="count">3</span></button>
+        <button class="filter-btn" data-filter="aerial">Aerial<span class="count">2</span></button>
+    </div>
+
+    <!-- Gallery Grid -->
+    <div class="gallery-container">
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Dynamically filled by JavaScript -->
+        </div>
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="icon">🔍</div>
+            <p>No images found for this category.</p>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image lightbox">
+        <button class="btn-close" id="btnClose" aria-label="Close lightbox">&times;</button>
+        <button class="btn-nav btn-prev" id="btnPrev" aria-label="Previous image">&#10094;</button>
+        <button class="btn-nav btn-next" id="btnNext" aria-label="Next image">&#10095;</button>
+        <div class="lightbox-content" id="lightboxContent">
+            <img src="" alt="" id="lightboxImg" />
+        </div>
+        <div class="lightbox-caption" id="lightboxCaption">
+            <span class="counter" id="lightboxCounter">1 / 12</span> — <span id="lightboxTitle">Image</span>
+        </div>
+        <div class="keyboard-hint">← → arrow keys &nbsp;|&nbsp; Esc to close</div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
